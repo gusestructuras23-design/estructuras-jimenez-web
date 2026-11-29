@@ -1,8 +1,8 @@
 {
-  "public_version": "8082aa80-d845-400c-b273-45b09eb71316",
+  "public_version": "6e42a794-ca93-4df0-bd59-6c6b3503bcd6",
   "changes": [
-    "Pie compacto: navegación horizontal y menos hueco inferior",
-    "Espacio protegido para WhatsApp, puerquito y crédito IPService"
+    "Nueva composición: marca, contacto agrupado y botón Cómo llegar",
+    "Navegación secundaria en franja inferior; privacidad e IPService conservados"
   ],
-  "verification": "Local and live Chromium 1366/768/390/320: navigation targets, 44px links, no horizontal overflow, no footer legal/credit overlap with floating controls; game preserved. 22 published modules verified byte for byte."
+  "verification": "22 modules verified byte for byte. Live Chromium at 1366/768/390/320: valid navigation destinations, 44px targets, no horizontal overflow or legal/credit overlap with floating controls; game present."
 }
