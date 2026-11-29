@@ -1,8 +1,8 @@
 {
-  "public_version": "0773fc5b-e455-4225-89e5-cf2dfe316a20",
+  "public_version": "8082aa80-d845-400c-b273-45b09eb71316",
   "changes": [
-    "Entrada de letras original y recorrido de luz rosa suave sobre JIMÉNEZ",
-    "Rosa #F5AFB7 y brillo claro #FFE3E6; movimiento reducido respetado"
+    "Pie compacto: navegación horizontal y menos hueco inferior",
+    "Espacio protegido para WhatsApp, puerquito y crédito IPService"
   ],
-  "verification": "22 uploaded modules verified byte for byte. Live Chromium confirms intro-name-in and ej-name-light animations, changing background position, original rose gradient and no animation under reduced motion."
+  "verification": "Local and live Chromium 1366/768/390/320: navigation targets, 44px links, no horizontal overflow, no footer legal/credit overlap with floating controls; game preserved. 22 published modules verified byte for byte."
 }
