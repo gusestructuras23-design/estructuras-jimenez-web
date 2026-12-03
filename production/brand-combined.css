@@ -1295,7 +1295,7 @@ body.ej-brand-theme .ej-project-toolbar{
 body.ej-brand-theme .ej-project-toolbar .ej-project-gallery-caption{margin:0;line-height:1.45}
 body.ej-brand-theme .ej-project-toolbar .ej-project-zoom-controls{grid-area:auto;gap:0}
 body.ej-brand-theme .ej-project-toolbar .ej-project-full-button{margin:0}
-body.ej-brand-theme .ej-project-full-view .ej-full-bar{order:-1;justify-content:space-between}
+body.ej-brand-theme .ej-project-full-view .ej-full-bar{order:-1;justify-content:flex-end}
 body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{grid-template-columns:minmax(0,1fr) auto}
 @media(max-width:680px){
  body.ej-brand-theme .ej-project-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:4px}

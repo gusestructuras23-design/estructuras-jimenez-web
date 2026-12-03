@@ -237,17 +237,8 @@
         const viewer = document.createElement('dialog');
         viewer.className = 'ej-project-full-view ej-project-page';
         viewer.setAttribute('aria-label', 'Visor del proyecto');
-        viewer.innerHTML = '<div class=ej-full-bar><a target="_blank" rel="noopener">Abrir archivo</a><button type="button" autofocus>Volver a la galería ×</button></div>';
+        viewer.innerHTML = '<div class=ej-full-bar><button type="button" autofocus>Volver a la galería ×</button></div>';
         const close = viewer.querySelector('button');
-        const file = viewer.querySelector('a');
-        const syncFile = () => {
-          const media = stage.querySelector('[data-project-photo]');
-          file.hidden = !media;
-          if (media) file.href = media.href;
-        };
-        const observer = new MutationObserver(syncFile);
-        observer.observe(stage, {childList:true});
-        syncFile();
         close.onclick = () => viewer.close();
         viewer.addEventListener('keydown', event => {
           if (event.defaultPrevented || event.target.closest('video') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
@@ -255,7 +246,6 @@
           step(event.key === 'ArrowLeft' ? -1 : 1);
         });
         viewer.addEventListener('close', () => {
-          observer.disconnect();
           position.replaceWith(surface);
           viewer.remove();
           resetZoom();
