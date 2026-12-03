@@ -1,7 +1,7 @@
 {
-  "public_version": "5d2ef041-c4b2-4669-990a-7da2d71d9a14",
+  "public_version": "c6c62b99-3e80-4a74-a78b-a0f624d9082c",
   "changes": [
-    "Galería móvil sin botones de aumentar y reducir; restablecer solo cuando hay zoom"
+    "Proyecto Camas de maternidad"
   ],
-  "verification": "29 módulos verificados. Chromium en producción a 1366, 390 y 320 px: navegación y visor; pellizco simulado y restablecimiento en móvil."
+  "verification": "30 módulos verificados. Chromium en producción a 390 y 1366 px: foto, visor y cotización con servicio preseleccionado."
 }
