@@ -128,12 +128,25 @@ export function renderProject(project, {overlay = false} = {}) {
   const photo = project.photos[0];
   const heading = overlay ? 'h2' : 'h1';
   const content = `<div class="ej-project-detail" data-project-gallery>
+      <div class="ej-project-heading">
+        <${heading} id="ej-project-title-${escape(project.slug)}">${escape(project.title)}</${heading}>
+        <p>${escape(project.summary)}</p>
+      </div>
       <div class="ej-project-viewer">
         <div class="ej-project-stage-frame"><div class="ej-project-stage" data-project-stage><a href="${photo.fullSrc || photo.src}" data-project-photo target="_blank" rel="noopener" aria-label="Ampliar fotografía"><img src="${photo.fullSrc || photo.src}" alt="${escape(photo.alt)}" width="${photo.width}" height="${photo.height}" decoding="async"><span class="ej-project-expand" aria-hidden="true">Ampliar ${arrow}</span></a></div><button class="ej-project-step ej-project-prev" type="button" data-project-prev hidden aria-label="Foto o video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button class="ej-project-step ej-project-next" type="button" data-project-next hidden aria-label="Foto o video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" width="18" height="18" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>
         <div class="ej-project-thumbnails" aria-label="Fotos y video del proyecto">${project.photos.map((item, index) => `<a href="${item.fullSrc || item.src}" target="_blank" rel="noopener" class="ej-project-thumb" data-project-slide="image" data-project-width="${item.width}" data-project-height="${item.height}" data-project-alt="${escape(item.alt)}" data-project-label="${escape(item.label)}" ${index === 0 ? 'aria-current="true"' : ''} aria-label="Ver foto ${index + 1}: ${escape(item.label)}"><img src="${item.src}" alt="" width="96" height="72" loading="lazy"></a>`).join('')}${project.video ? `<a href="${project.video.src}" target="_blank" rel="noopener" class="ej-project-thumb ej-project-thumb-video" data-project-slide="video" data-project-poster="${project.video.poster}" data-project-label="Video del proyecto" aria-label="Reproducir video del proyecto"><img src="${project.video.poster}" alt="" width="96" height="72" loading="lazy"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></a>` : ''}</div>
         <p class="ej-project-gallery-caption" data-project-caption aria-live="polite">1 / ${project.photos.length + (project.video ? 1 : 0)} · ${escape(photo.label)}</p>
       </div>
-      <div class="ej-project-detail-copy"><span class="ej-project-kicker">${escape(project.category)}</span><${heading} id="ej-project-title-${escape(project.slug)}">${escape(project.title)}.</${heading}><p class="ej-project-description">${escape(project.description)}</p><p class="ej-project-brief">${escape(project.quoteBrief)}</p><p class="ej-project-media-count">${project.photos.length} ${project.photos.length === 1 ? 'fotografía' : 'fotografías'}${project.video ? ' · 1 video' : ''}</p><a class="ej-project-quote" href="/?producto=${encodeURIComponent(project.service)}#cotizar">Cotizar un proyecto similar <span aria-hidden="true">${arrow}</span></a><a class="ej-project-direct ej-action-button" href="https://wa.me/523781214083" target="_blank" rel="noopener">Hablar por WhatsApp ${arrow}</a></div>
+      <div class="ej-project-detail-copy">
+        <div class="ej-project-notes">
+          <p class="ej-project-description">${escape(project.description)}</p>
+          <p class="ej-project-brief">${escape(project.quoteBrief)}</p>
+        </div>
+        <div class="ej-project-actions">
+          <a class="ej-project-quote" href="/?producto=${encodeURIComponent(project.service)}#cotizar">Cotizar un proyecto similar <span aria-hidden="true">${arrow}</span></a>
+          <a class="ej-project-direct ej-action-button" href="https://wa.me/523781214083" target="_blank" rel="noopener">Hablar por WhatsApp ${arrow}</a>
+        </div>
+      </div>
     </div>`;
   return overlay ? content : `<main class="ej-project-page-main ej-project-detail-main" id="contenido"><a class="ej-project-back" href="/proyectos/">← Todos los proyectos</a>${content}</main>`;
 }

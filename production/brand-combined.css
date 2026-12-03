@@ -1336,3 +1336,46 @@ body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{grid-template-colu
  body.ej-brand-theme .ej-project-full-view .ej-project-stage{position:relative;grid-row:1}
  body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{grid-template-columns:minmax(0,1fr) auto}
 }
+
+/* Keep the project title and photograph together in a single wide column. */
+body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail{
+ display:block
+}
+body.ej-brand-theme .ej-project-heading{min-width:0;margin:0 0 18px}
+body.ej-brand-theme .ej-project-heading :is(h1,h2){
+ margin:0;color:#f4f2ef;font-size:clamp(25px,3.4vw,46px);
+ font-weight:650;line-height:1.08;letter-spacing:-.045em
+}
+body.ej-brand-theme .ej-project-heading p{
+ margin:7px 0 0;color:#d3d3d0;font-size:clamp(12px,1.4vw,16px);line-height:1.45
+}
+body.ej-brand-theme .ej-portfolio-modal-header{align-items:flex-start;padding:16px 20px}
+body.ej-brand-theme .ej-portfolio-modal-header .ej-project-heading{margin:0}
+body.ej-brand-theme .ej-portfolio-close{flex-shrink:0}
+body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-stage{
+ background:#151718;border-radius:8px
+}
+body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-stage :is(img,video){
+ background:transparent
+}
+body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail-copy{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:16px 32px;
+ margin-top:20px;padding-top:18px;border-top:1px solid #ffffff24
+}
+body.ej-brand-theme .ej-project-notes p{margin:0 0 10px;color:#d3d3d0;font-size:13px;line-height:1.65}
+body.ej-brand-theme .ej-project-actions{min-width:0}
+body.ej-brand-theme .ej-project-actions .ej-project-direct{margin-bottom:0}
+@media(min-width:681px){
+ body.ej-brand-theme .ej-portfolio-modal-body{padding:12px 20px 20px}
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-stage{
+  height:clamp(190px,calc(100dvh - 245px),650px)
+ }
+}
+@media(max-width:680px){
+ body.ej-brand-theme .ej-portfolio-modal-header{padding:10px 12px;gap:8px}
+ body.ej-brand-theme .ej-project-heading :is(h1,h2){font-size:clamp(22px,6vw,30px)}
+ body.ej-brand-theme .ej-project-heading p{margin-top:4px}
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail-copy{
+  grid-template-columns:minmax(0,1fr);margin-top:14px;padding-top:14px
+ }
+}

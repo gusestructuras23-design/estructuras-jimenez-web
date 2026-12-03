@@ -386,8 +386,6 @@
     dialog.setAttribute('aria-labelledby', 'ej-project-title-' + opener.dataset.projectOpen);
     const header = document.createElement('div');
     header.className = 'ej-portfolio-modal-header';
-    const label = document.createElement('span');
-    label.textContent = 'Proyectos realizados';
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'ej-portfolio-close';
@@ -401,10 +399,10 @@
       if (key.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) { key.preventDefault(); last?.focus(); }
       else if (!key.shiftKey && document.activeElement === last) { key.preventDefault(); first?.focus(); }
     });
-    header.append(label, close);
     const body = document.createElement('div');
     body.className = 'ej-portfolio-modal-body';
     body.append(template.content.cloneNode(true));
+    header.append(body.querySelector('.ej-project-heading'), close);
     dialog.append(header, body);
     const savedScroll = window.scrollY;
     const hadGalleryClass = document.documentElement.classList.contains('ej-gallery-open');
