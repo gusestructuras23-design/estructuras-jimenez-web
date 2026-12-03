@@ -1,3 +1,7 @@
+import bodega0 from './project-bodega-fachada.bin';
+import bodega1 from './project-bodega-exterior.bin';
+import bodega2 from './project-bodega-estructura.bin';
+import bodega3 from './project-bodega-interior.bin';
 import torrecilla0 from './project-tanque-instalado.bin';
 import torrecilla1 from './project-torrecillas-montaje.bin';
 import torrecilla2 from './project-torrecillas-conjunto.bin';
@@ -18,6 +22,11 @@ import originalExterior from './project-original-exterior.bin';
 import originalTaller from './project-original-taller.bin';
 import originalEstructura from './project-original-estructura.bin';
 const files = new Map([
+  ['/proyectos/bodegas/fachada-v1.webp', {bytes:bodega0,type:'image/webp'}],
+  ['/proyectos/bodegas/exterior-v1.webp', {bytes:bodega1,type:'image/webp'}],
+  ['/proyectos/bodegas/estructura-v1.webp', {bytes:bodega2,type:'image/webp'}],
+  ['/proyectos/bodegas/interior-v1.webp', {bytes:bodega3,type:'image/webp'}],
+
   ['/proyectos/torrecillas-soporte-con-tanque/tanque-instalado-v1.webp', {bytes:torrecilla0,type:'image/webp'}],
   ['/proyectos/torrecillas-soporte-con-tanque/torrecillas-montaje-v1.webp', {bytes:torrecilla1,type:'image/webp'}],
   ['/proyectos/torrecillas-soporte-con-tanque/torrecillas-conjunto-v1.webp', {bytes:torrecilla2,type:'image/webp'}],

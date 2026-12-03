@@ -2,6 +2,44 @@ const arrow = `<svg class="ej-project-arrow" viewBox="0 0 24 24" width="16" heig
 // Add new work here: the home preview, catalogue and detail pages share this data.
 const base = '/proyectos/jaulas-porcicolas/';
 export const projects = [{
+  "slug": "bodegas",
+  "title": "Bodegas",
+  "category": "Estructuras y cubiertas",
+  "summary": "Estructuras y cubiertas metálicas para bodegas.",
+  "description": "Fabricamos y montamos estructuras y cubiertas metálicas para bodegas. La galería muestra vistas exteriores, el interior y detalles de la estructura durante la obra.",
+  "quoteBrief": "Compártenos las medidas aproximadas, el uso de la bodega y la ubicación de la obra para revisar tu proyecto.",
+  "service": "Bodegas",
+  "photos": [
+    {
+      "src": "/proyectos/bodegas/fachada-v1.webp",
+      "width": 1280,
+      "height": 960,
+      "label": "Fachada terminada",
+      "alt": "Fachada de una bodega con cubierta y remate metálicos, acceso amplio y ventanas."
+    },
+    {
+      "src": "/proyectos/bodegas/exterior-v1.webp",
+      "width": 1280,
+      "height": 960,
+      "label": "Vista exterior",
+      "alt": "Vista exterior de una bodega con muros de ladrillo y cubierta metálica a dos aguas."
+    },
+    {
+      "src": "/proyectos/bodegas/estructura-v1.webp",
+      "width": 1280,
+      "height": 576,
+      "label": "Estructura durante la obra",
+      "alt": "Estructura y cubierta metálicas de una bodega durante la obra, vistas desde el frente."
+    },
+    {
+      "src": "/proyectos/bodegas/interior-v1.webp",
+      "width": 1200,
+      "height": 1599,
+      "label": "Interior y cubierta",
+      "alt": "Interior de una bodega con armaduras y correas metálicas bajo la cubierta."
+    }
+  ]
+}, {
   slug: 'torrecillas-soporte-con-tanque', title: 'Torrecillas de soporte con tanque', category: 'Soportes y tanques',
   summary: 'Fabricación de estructuras y suministro del tanque.',
   description: 'Fabricamos torrecillas metálicas de soporte y suministramos el tanque. Las fotografías muestran las estructuras durante el montaje y el conjunto con el tanque instalado.',

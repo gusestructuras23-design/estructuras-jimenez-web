@@ -98,5 +98,21 @@
   {
     "name": "project-torrecillas-conjunto.bin",
     "type": "Data"
+  },
+  {
+    "name": "project-bodega-fachada.bin",
+    "type": "Data"
+  },
+  {
+    "name": "project-bodega-exterior.bin",
+    "type": "Data"
+  },
+  {
+    "name": "project-bodega-estructura.bin",
+    "type": "Data"
+  },
+  {
+    "name": "project-bodega-interior.bin",
+    "type": "Data"
   }
 ]
