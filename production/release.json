@@ -1,8 +1,8 @@
 {
-  "public_version": "9a07b033-4c0b-4708-aeb7-49e13c00a68e",
+  "public_version": "02779f6e-e0dc-4c28-abf6-c00d144bbbbd",
   "changes": [
-    "Proyecto Torrecillas de soporte con tanque publicado con tres fotos originales y versiones WebP",
-    "Portada del tanque instalado, galería de montaje y cotización con servicio preseleccionado"
+    "Proyecto Bodegas con cuatro fotografías reales, portada de fachada y vistas de estructura e interior",
+    "Galería y página propia; cotización con Bodegas preseleccionado"
   ],
-  "verification": "25 uploaded modules verified byte for byte. Live Chromium at 1366/390/320: five projects, three photos load in gallery, quote service preselection and no overflow. Dedicated project URL returns HTTP 200. No quotation submitted."
+  "verification": "29 uploaded modules verified byte for byte. Live Chromium 1366/390/320: six projects, all four Bodegas photos loaded, quote preselection and no horizontal overflow. Dedicated URL HTTP 200. No form submitted."
 }
