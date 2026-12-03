@@ -1449,3 +1449,32 @@ body.ej-brand-theme .ej-project-actions .ej-project-quote{min-height:44px;align-
  body.ej-brand-theme .ej-portfolio-modal-body{padding:14px 12px}
  body.ej-brand-theme .ej-project-heading{margin-bottom:12px}
 }
+
+/* Mobile gallery: place navigation on the frame and keep the filmstrip close. */
+@media(max-width:680px){
+ body.ej-brand-theme .ej-portfolio-modal{
+  width:calc(100vw - 16px);border-color:#f5afb75c;border-radius:8px;background:#17191a
+ }
+ body.ej-brand-theme .ej-portfolio-modal-body{padding:14px 10px}
+ body.ej-brand-theme .ej-portfolio-modal .ej-project-heading{padding-inline:4px 48px;margin-bottom:14px}
+ body.ej-brand-theme .ej-project-viewer{display:flex;flex-direction:column}
+ body.ej-brand-theme .ej-project-stage-frame{display:block}
+ body.ej-brand-theme .ej-project-stage-frame > .ej-project-step{
+  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;
+  border-radius:5px;background:#17191ae8;color:#f4f2ef
+ }
+ body.ej-brand-theme .ej-project-stage-frame > .ej-project-prev{left:6px}
+ body.ej-brand-theme .ej-project-stage-frame > .ej-project-next{right:6px}
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-stage{
+  max-height:55dvh
+ }
+ body.ej-brand-theme .ej-project-viewer .ej-project-thumbnails{
+  order:1;margin-top:8px;gap:6px;padding:3px
+ }
+ body.ej-brand-theme .ej-project-viewer .ej-project-thumb{flex-basis:clamp(48px,14vw,62px)}
+ body.ej-brand-theme .ej-project-viewer .ej-project-toolbar{order:2;margin:4px 0 0}
+ body.ej-brand-theme .ej-project-toolbar > button.ej-project-full-button{
+  background:transparent;color:#f5afb7;font-weight:500
+ }
+ body.ej-brand-theme .ej-project-full-view .ej-project-stage{position:absolute;inset:0}
+}
