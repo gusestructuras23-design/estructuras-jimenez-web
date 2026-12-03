@@ -1,7 +1,7 @@
 {
-  "public_version": "355b963f-f5f8-4290-b234-caa9d77d808b",
+  "public_version": "7dba4863-d44d-4035-a7bb-df1551febee2",
   "changes": [
-    "Portadas centradas, sin recorte adicional en las tarjetas"
+    "Todos los proyectos visibles desde el inicio y el catálogo"
   ],
-  "verification": "30 módulos verificados. Las siete portadas cargaron centradas en producción a 1366 y 390 px."
+  "verification": "30 módulos verificados. Los siete proyectos aparecen sin pulsar un botón a 390 y 1366 px en producción."
 }
