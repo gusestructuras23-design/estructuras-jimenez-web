@@ -408,7 +408,7 @@
     const body = document.createElement('div');
     body.className = 'ej-portfolio-modal-body';
     body.append(template.content.cloneNode(true));
-    header.append(body.querySelector('.ej-project-heading'), close);
+    header.append(close);
     dialog.append(header, body);
     const savedScroll = window.scrollY;
     const hadGalleryClass = document.documentElement.classList.contains('ej-gallery-open');

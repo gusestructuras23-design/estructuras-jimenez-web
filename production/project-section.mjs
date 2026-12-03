@@ -161,7 +161,6 @@ export function renderProject(project, {overlay = false} = {}) {
         </div>
         <div class="ej-project-actions">
           <a class="ej-project-quote" href="/?producto=${encodeURIComponent(project.service)}#cotizar">Cotizar un proyecto similar <span aria-hidden="true">${arrow}</span></a>
-          <a class="ej-project-direct ej-action-button" href="https://wa.me/523781214083" target="_blank" rel="noopener">Hablar por WhatsApp ${arrow}</a>
         </div>
       </div>
     </div>`;

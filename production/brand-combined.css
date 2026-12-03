@@ -1401,3 +1401,51 @@ body.ej-brand-theme .ej-project-actions .ej-project-direct{margin-bottom:0}
   min-width:44px;background:#282b2d;border:1px solid #54585a;border-radius:8px
  }
 }
+
+/* Gallery composition: a large photograph beside a compact project panel. */
+body.ej-brand-theme .ej-portfolio-modal-header{
+ position:absolute;inset:8px 10px auto auto;justify-content:flex-end;padding:0;
+ background:transparent;border:0
+}
+body.ej-brand-theme .ej-portfolio-close{
+ border:1px solid #ffffff38;background:#202223;color:#f4f2ef;border-radius:6px
+}
+body.ej-brand-theme .ej-portfolio-modal .ej-project-heading{padding-inline-end:48px}
+body.ej-brand-theme .ej-portfolio-modal-body{padding:18px}
+body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail-copy{
+ display:block;margin-top:12px;padding-top:12px
+}
+body.ej-brand-theme .ej-project-actions .ej-project-quote{min-height:44px;align-items:center}
+@media(min-width:981px){
+ body.ej-brand-theme .ej-portfolio-modal{width:min(94vw,1200px)}
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail{
+  display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);
+  grid-template-rows:auto 1fr auto auto auto;gap:10px 28px;align-items:start
+ }
+ body.ej-brand-theme .ej-project-detail > .ej-project-viewer{display:contents}
+ body.ej-brand-theme .ej-project-detail > .ej-project-heading{
+  grid-area:1 / 2;margin:12px 0 0
+ }
+ body.ej-brand-theme .ej-project-detail > .ej-project-viewer > .ej-project-stage-frame{
+  grid-area:1 / 1 / 6;align-self:stretch
+ }
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail > .ej-project-viewer > .ej-project-stage-frame .ej-project-stage{
+  height:100%;min-height:clamp(340px,calc(100dvh - 110px),580px)
+ }
+ body.ej-brand-theme .ej-project-detail > .ej-project-viewer > .ej-project-thumbnails{grid-area:3 / 2;margin:0}
+ body.ej-brand-theme .ej-project-detail > .ej-project-viewer > .ej-project-toolbar{
+  grid-area:4 / 2;grid-template-columns:minmax(0,1fr) auto;margin:0;
+  padding-top:10px;border-top:1px solid #ffffff26
+ }
+ body.ej-brand-theme .ej-project-detail > .ej-project-viewer > .ej-project-toolbar .ej-project-gallery-caption{grid-column:1/-1}
+ body.ej-brand-theme :is(.ej-portfolio-modal,.ej-project-detail-main) .ej-project-detail > .ej-project-detail-copy{
+  display:contents
+ }
+ body.ej-brand-theme .ej-project-detail-copy > .ej-project-notes{grid-area:2 / 2}
+ body.ej-brand-theme .ej-project-detail-copy > .ej-project-actions{grid-area:5 / 2}
+ body.ej-brand-theme .ej-project-viewer{min-width:0}
+}
+@media(max-width:680px){
+ body.ej-brand-theme .ej-portfolio-modal-body{padding:14px 12px}
+ body.ej-brand-theme .ej-project-heading{margin-bottom:12px}
+}
