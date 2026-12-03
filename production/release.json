@@ -1,7 +1,7 @@
 {
-  "public_version": "c6c62b99-3e80-4a74-a78b-a0f624d9082c",
+  "public_version": "10be3df1-3e07-4012-a8f6-4253d6ddffe4",
   "changes": [
-    "Proyecto Camas de maternidad"
+    "Galería editorial con foto a la izquierda y panel lateral en escritorio; título arriba en móvil"
   ],
-  "verification": "30 módulos verificados. Chromium en producción a 390 y 1366 px: foto, visor y cotización con servicio preseleccionado."
+  "verification": "30 módulos verificados. Chromium en producción: navegación y pellizco simulado a 1366, 390 y 320 px; composición de ficha verificada a 1366 y 390 px."
 }
