@@ -260,7 +260,13 @@
     }
     on(minus,'click',()=>{measure();zoomTo(scale/1.25)});
     on(plus,'click',()=>{measure();zoomTo(scale*1.25)});
-    on(reset,'click',()=>{measure();zoomTo(1)});
+    on(reset, 'click', () => {
+      measure();
+      zoomTo(1);
+      if (matchMedia('(max-width:680px)').matches) {
+        stage.querySelector('[data-project-photo]')?.focus({preventScroll:true});
+      }
+    });
     on(stage,'wheel',(event)=>{
       if (!photo() || !event.deltaY) return;
       event.preventDefault(); measure(); const c = center(event);

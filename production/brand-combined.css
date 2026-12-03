@@ -1379,3 +1379,25 @@ body.ej-brand-theme .ej-project-actions .ej-project-direct{margin-bottom:0}
   grid-template-columns:minmax(0,1fr);margin-top:14px;padding-top:14px
  }
 }
+
+/* Touch navigation stays visible; the reset appears only after zooming. */
+@media(max-width:680px){
+ body.ej-brand-theme .ej-project-toolbar,
+ body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{
+  grid-template-columns:minmax(0,1fr) auto;gap:6px 10px
+ }
+ body.ej-brand-theme .ej-project-toolbar .ej-project-gallery-caption{
+  grid-column:1;grid-row:1
+ }
+ body.ej-brand-theme .ej-project-toolbar > button.ej-project-full-button{
+  grid-column:2;grid-row:1;width:auto;padding-inline:12px
+ }
+ body.ej-brand-theme .ej-project-zoom-controls :is([data-zoom-in],[data-zoom-out]),
+ body.ej-brand-theme .ej-project-viewer:not(:has(.ej-project-stage.is-zoomed)) .ej-project-zoom-controls{
+  display:none
+ }
+ body.ej-brand-theme .ej-project-toolbar .ej-project-zoom-controls{grid-column:2}
+ body.ej-brand-theme .ej-project-toolbar [data-zoom-reset]{
+  min-width:44px;background:#282b2d;border:1px solid #54585a;border-radius:8px
+ }
+}
