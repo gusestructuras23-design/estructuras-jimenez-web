@@ -120,10 +120,8 @@
     const reset = control('Restablecer tamaño de la fotografía', '↺'); reset.dataset.zoomReset = '';
     const plus = control('Ampliar fotografía', '+'); plus.dataset.zoomIn = '';
     const toolbar = document.createElement('div'); toolbar.className = 'ej-project-toolbar';
-    const previousControl = gallery.querySelector('[data-project-prev]'), nextControl = gallery.querySelector('[data-project-next]');
-    if (previousControl) toolbar.append(previousControl);
-    toolbar.append(controls);
-    if (nextControl) toolbar.append(nextControl);
+    const surface = stage.closest('.ej-project-viewer');
+    toolbar.append(caption, controls);
     stage.parentElement.after(toolbar);
     stage.classList.add('ej-zoom-ready');
     function measure() {
@@ -220,16 +218,21 @@
     if (previous && next) {
       previous.hidden = next.hidden = links.length < 2;
       on(previous,'click',()=>step(-1)); on(next,'click',()=>step(1));
+      on(surface, 'keydown', event => {
+        if (event.defaultPrevented || event.target.closest('video') ||
+            !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        step(event.key === 'ArrowLeft' ? -1 : 1);
+      });
     }
     if (typeof HTMLDialogElement !== 'undefined') {
       const expand = document.createElement('button');
       expand.type = 'button';
       expand.className = 'ej-project-full-button';
-      expand.textContent = 'Ver imagen completa';
+      expand.textContent = 'Pantalla completa';
       toolbar.append(expand);
       on(expand, 'click', () => {
         if (!photo()) return;
-        const surface = stage.closest('.ej-project-viewer');
         const position = document.createComment('Galería');
         const viewer = document.createElement('dialog');
         viewer.className = 'ej-project-full-view ej-project-page';
@@ -247,8 +250,7 @@
         syncFile();
         close.onclick = () => viewer.close();
         viewer.addEventListener('keydown', event => {
-          if (event.defaultPrevented || event.target.closest('video') ||
-              !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+          if (event.defaultPrevented || event.target.closest('video') || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
           event.preventDefault();
           step(event.key === 'ArrowLeft' ? -1 : 1);
         });
