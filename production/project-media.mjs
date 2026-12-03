@@ -1,3 +1,4 @@
+import maternityBed from './project-cama-maternidad.bin';
 import bodega0 from './project-bodega-fachada.bin';
 import bodega1 from './project-bodega-exterior.bin';
 import bodega2 from './project-bodega-estructura.bin';
@@ -22,6 +23,7 @@ import originalExterior from './project-original-exterior.bin';
 import originalTaller from './project-original-taller.bin';
 import originalEstructura from './project-original-estructura.bin';
 const files = new Map([
+  ['/proyectos/camas-de-maternidad/cama-v1.webp', {bytes:maternityBed,type:'image/webp'}],
   ['/proyectos/bodegas/fachada-v1.webp', {bytes:bodega0,type:'image/webp'}],
   ['/proyectos/bodegas/exterior-v1.webp', {bytes:bodega1,type:'image/webp'}],
   ['/proyectos/bodegas/estructura-v1.webp', {bytes:bodega2,type:'image/webp'}],

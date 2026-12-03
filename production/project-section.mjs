@@ -2,6 +2,23 @@ const arrow = `<svg class="ej-project-arrow" viewBox="0 0 24 24" width="16" heig
 // Add new work here: the home preview, catalogue and detail pages share this data.
 const base = '/proyectos/jaulas-porcicolas/';
 export const projects = [{
+  "slug": "camas-de-maternidad",
+  "title": "Camas de maternidad",
+  "category": "Equipamiento porcino",
+  "summary": "Estructuras metálicas para parto y lactancia porcina.",
+  "description": "Camas de maternidad porcina con estructura metálica y un espacio lateral para los lechones.",
+  "quoteBrief": "Cuéntanos cuántas camas necesitas y las medidas disponibles para revisar tu proyecto.",
+  "service": "Camas de maternidad",
+  "photos": [
+    {
+      "src": "/proyectos/camas-de-maternidad/cama-v1.webp",
+      "width": 1600,
+      "height": 900,
+      "label": "Cama de maternidad en uso",
+      "alt": "Cerda y lechones en una cama de maternidad con estructura metálica y piso de rejilla."
+    }
+  ]
+}, {
   "slug": "bodegas",
   "title": "Bodegas",
   "category": "Estructuras y cubiertas",

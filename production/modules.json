@@ -114,5 +114,9 @@
   {
     "name": "project-bodega-interior.bin",
     "type": "Data"
+  },
+  {
+    "name": "project-cama-maternidad.bin",
+    "type": "Data"
   }
 ]
