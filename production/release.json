@@ -1,8 +1,7 @@
 {
-  "public_version": "02779f6e-e0dc-4c28-abf6-c00d144bbbbd",
+  "public_version": "3a7f2926-5cc8-4516-bfbf-6265fe3b8821",
   "changes": [
-    "Proyecto Bodegas con cuatro fotografías reales, portada de fachada y vistas de estructura e interior",
-    "Galería y página propia; cotización con Bodegas preseleccionado"
+    "Galería más amplia y visor de fotografías a pantalla completa"
   ],
-  "verification": "29 uploaded modules verified byte for byte. Live Chromium 1366/390/320: six projects, all four Bodegas photos loaded, quote preselection and no horizontal overflow. Dedicated URL HTTP 200. No form submitted."
+  "verification": "Verificado en producción con Bodegas a 1366, 390 y 320 px: imagen sin recorte, navegación con flechas, cierre con Escape y retorno del foco. Los 29 módulos coinciden con Cloudflare."
 }
