@@ -124,7 +124,6 @@ function card(project) {
 }
 function portfolio(list, pageSize) {
   return `<div class="ej-project-catalogue" data-project-catalogue data-project-page-size="${pageSize}">
-    ${list.length > 6 ? '<label class="ej-project-search">Buscar un proyecto<input type="search" placeholder="Nombre o tipo de proyecto" data-project-search-input></label>' : ''}
     <p class="ej-project-count${list.length <= 6 ? ' ej-project-count-quiet' : ''}" data-project-count aria-live="polite">${list.length} ${list.length === 1 ? 'proyecto' : 'proyectos'}</p>
     <ul class="ej-project-grid" aria-label="Proyectos realizados">${list.map(card).join('')}</ul><p data-project-empty hidden>No encontramos proyectos con esa búsqueda.</p>
     <button class="ej-project-more" type="button" data-project-more hidden>Mostrar más proyectos</button>
