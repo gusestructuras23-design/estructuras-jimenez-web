@@ -1303,3 +1303,36 @@ body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{grid-template-colu
  body.ej-brand-theme .ej-project-toolbar .ej-project-zoom-controls{justify-content:flex-start}
  body.ej-brand-theme .ej-project-full-view .ej-project-gallery-caption{grid-column:auto}
 }
+
+/* Put mobile navigation within thumb reach, below the photograph. */
+@media(max-width:680px){
+ body.ej-brand-theme .ej-project-stage-frame{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 8px
+ }
+ body.ej-brand-theme .ej-project-stage-frame > .ej-project-stage{grid-column:1/-1}
+ body.ej-brand-theme .ej-project-stage-frame > .ej-project-step{
+  position:static;transform:none;width:100%;height:44px;border-radius:8px;
+  background:#282b2d;border-color:#54585a;color:#f5afb7
+ }
+ body.ej-brand-theme .ej-project-toolbar{
+  grid-template-columns:auto minmax(0,1fr);gap:6px 8px;margin:8px 0
+ }
+ body.ej-brand-theme .ej-project-toolbar .ej-project-gallery-caption{font-size:12px}
+ body.ej-brand-theme .ej-project-toolbar > button.ej-project-full-button{
+  min-width:0;width:100%;padding-inline:8px;background:#f5afb7;color:#191c1d;
+  white-space:normal;font-weight:600
+ }
+ body.ej-brand-theme .ej-project-thumbnails{
+  display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-padding-inline:4px;padding:4px;
+  overscroll-behavior-inline:contain
+ }
+ body.ej-brand-theme .ej-project-thumb{flex:0 0 60px;min-height:48px}
+ body.ej-brand-theme .ej-project-full-view[open]{
+  padding:calc(8px + env(safe-area-inset-top)) 10px calc(8px + env(safe-area-inset-bottom));gap:6px
+ }
+ body.ej-brand-theme .ej-project-full-view .ej-project-stage-frame{
+  grid-template-rows:minmax(0,1fr) auto
+ }
+ body.ej-brand-theme .ej-project-full-view .ej-project-stage{position:relative;grid-row:1}
+ body.ej-brand-theme .ej-project-full-view .ej-project-toolbar{grid-template-columns:minmax(0,1fr) auto}
+}
