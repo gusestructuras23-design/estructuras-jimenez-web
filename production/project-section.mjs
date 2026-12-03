@@ -122,23 +122,22 @@ function card(project) {
     </a>
   </li>`;
 }
-function portfolio(list, pageSize) {
-  return `<div class="ej-project-catalogue" data-project-catalogue data-project-page-size="${pageSize}">
+function portfolio(list) {
+  return `<div class="ej-project-catalogue" data-project-catalogue>
     <p class="ej-project-count${list.length <= 6 ? ' ej-project-count-quiet' : ''}" data-project-count aria-live="polite">${list.length} ${list.length === 1 ? 'proyecto' : 'proyectos'}</p>
     <ul class="ej-project-grid" aria-label="Proyectos realizados">${list.map(card).join('')}</ul><p data-project-empty hidden>No encontramos proyectos con esa búsqueda.</p>
-    <button class="ej-project-more" type="button" data-project-more hidden>Mostrar más proyectos</button>
     ${list.map((project) => `<template data-project-template="${escape(project.slug)}" data-project-service="${escape(project.service)}">${renderProject(project, {overlay:true})}</template>`).join('')}
   </div>`;
 }
 export function renderHomeProjects(list = projects) {
   return `<section class="ej-projects" id="proyectos" aria-labelledby="ej-projects-title"><div class="ej-projects-shell">
     <div class="ej-projects-heading"><div><h2 id="ej-projects-title">Proyectos realizados.</h2></div></div>
-    ${portfolio(list, 6)}
+    ${portfolio(list)}
   </div></section>`;
 }
 export const projectSection = renderHomeProjects();
 export function renderCatalogue(list = projects) {
-  return `<main class="ej-project-page-main" id="contenido"><a class="ej-project-back" href="/">← Volver al inicio</a><div class="ej-project-page-heading"><span class="ej-project-kicker">Estructuras Jiménez</span><h1>Portafolio de proyectos.</h1><p>Explora nuestras estructuras y equipamiento sin salir de esta página.</p></div>${portfolio(list, 12)}</main>`;
+  return `<main class="ej-project-page-main" id="contenido"><a class="ej-project-back" href="/">← Volver al inicio</a><div class="ej-project-page-heading"><span class="ej-project-kicker">Estructuras Jiménez</span><h1>Portafolio de proyectos.</h1><p>Explora nuestras estructuras y equipamiento sin salir de esta página.</p></div>${portfolio(list)}</main>`;
 }
 export function renderProject(project, {overlay = false} = {}) {
   const photo = project.photos[0];

@@ -356,26 +356,22 @@
       const cards = Array.from(catalogue.querySelectorAll('[data-project-category]'));
       const search = catalogue.querySelector('[data-project-search-input]');
       const filters = Array.from(catalogue.querySelectorAll('[data-project-filter]'));
-      const more = catalogue.querySelector('[data-project-more]');
-      const pageSize = Number(catalogue.dataset.projectPageSize) || 12;
-      let category = '', limit = pageSize;
+      let category = '';
       const normalize = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       const update = () => {
         const query = normalize(search?.value || '').trim();
         const matches = cards.filter((card) => (!category || card.dataset.projectCategory === category) && normalize(card.dataset.projectSearch).includes(query));
         cards.forEach((card) => { card.hidden = true; });
-        matches.slice(0, limit).forEach((card) => { card.hidden = false; });
-        more.hidden = matches.length <= limit;
+        matches.forEach((card) => { card.hidden = false; });
         catalogue.querySelector('[data-project-empty]').hidden = matches.length !== 0;
         catalogue.querySelector('[data-project-count]').textContent = matches.length + (matches.length === 1 ? ' proyecto' : ' proyectos');
       };
-      search?.addEventListener('input', () => { limit = pageSize; update(); });
+      search?.addEventListener('input', update);
       filters.forEach((button) => button.addEventListener('click', () => {
-        category = button.dataset.projectFilter; limit = pageSize;
+        category = button.dataset.projectFilter;
         filters.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
         update();
       }));
-      more.addEventListener('click', () => { limit += pageSize; update(); });
       update();
     }
   }
