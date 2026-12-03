@@ -226,42 +226,44 @@
       expand.type = 'button';
       expand.className = 'ej-project-full-button';
       expand.textContent = 'Ver imagen completa';
-      controls.after(expand);
+      toolbar.append(expand);
       on(expand, 'click', () => {
-        const images = links.filter(link => link.dataset.projectSlide === 'image');
-        if (!photo() || !images.length) return;
-        let index = Math.max(0, images.findIndex(link => link.hasAttribute('aria-current')));
+        if (!photo()) return;
+        const surface = stage.closest('.ej-project-viewer');
+        const position = document.createComment('Galería');
         const viewer = document.createElement('dialog');
-        viewer.className = 'ej-project-full-view';
-        viewer.setAttribute('aria-label', 'Fotografía completa del proyecto');
-        viewer.innerHTML = '<header><p aria-live="polite"></p><button type="button" autofocus>Cerrar <span aria-hidden="true">×</span></button></header><img><footer><button type="button">← Anterior</button><a target="_blank" rel="noopener">Abrir archivo</a><button type="button">Siguiente →</button></footer>';
-        const [close, back, forward] = viewer.querySelectorAll('button');
-        const image = viewer.querySelector('img');
+        viewer.className = 'ej-project-full-view ej-project-page';
+        viewer.setAttribute('aria-label', 'Visor del proyecto');
+        viewer.innerHTML = '<div class=ej-full-bar><a target="_blank" rel="noopener">Abrir archivo</a><button type="button" autofocus>Volver a la galería ×</button></div>';
+        const close = viewer.querySelector('button');
         const file = viewer.querySelector('a');
-        back.hidden = forward.hidden = images.length < 2;
-        function render(offset = 0) {
-          index = (index + offset + images.length) % images.length;
-          const slide = images[index];
-          image.src = file.href = slide.href;
-          image.alt = slide.dataset.projectAlt;
-          viewer.querySelector('p').textContent = (index + 1) + ' / ' + images.length + ' · ' + slide.dataset.projectLabel;
-        }
+        const syncFile = () => {
+          const media = stage.querySelector('[data-project-photo]');
+          file.hidden = !media;
+          if (media) file.href = media.href;
+        };
+        const observer = new MutationObserver(syncFile);
+        observer.observe(stage, {childList:true});
+        syncFile();
         close.onclick = () => viewer.close();
-        back.onclick = () => render(-1);
-        forward.onclick = () => render(1);
         viewer.addEventListener('keydown', event => {
-          if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+          if (event.defaultPrevented || event.target.closest('video') ||
+              !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
           event.preventDefault();
-          render(event.key === 'ArrowLeft' ? -1 : 1);
+          step(event.key === 'ArrowLeft' ? -1 : 1);
         });
         viewer.addEventListener('close', () => {
+          observer.disconnect();
+          position.replaceWith(surface);
           viewer.remove();
-          show(images[index]);
-          expand.focus({preventScroll:true});
+          resetZoom();
+          (photo() ? expand : next || previous)?.focus({preventScroll:true});
         }, {once:true});
-        render();
+        surface.before(position);
+        viewer.append(surface);
         document.body.append(viewer);
         viewer.showModal();
+        resetZoom();
       });
     }
     on(minus,'click',()=>{measure();zoomTo(scale/1.25)});
@@ -393,7 +395,7 @@
     const header = document.createElement('div');
     header.className = 'ej-portfolio-modal-header';
     const label = document.createElement('span');
-    label.textContent = 'GALERÍA DEL PROYECTO';
+    label.textContent = 'Proyectos realizados';
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'ej-portfolio-close';
