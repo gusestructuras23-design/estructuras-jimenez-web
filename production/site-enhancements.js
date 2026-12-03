@@ -162,7 +162,9 @@
       stage.dataset.maxZoom = bounds.limit.toFixed(3);
       stage.dataset.photoActive = String(!!photo());
       stage.classList.toggle('is-zoomed', scale > 1.001);
-      controls.hidden = !photo(); minus.disabled = scale <= 1.001; plus.disabled = scale >= bounds.limit - .001;
+      controls.hidden = !photo();
+      const expand = toolbar.querySelector('.ej-project-full-button');
+      if (expand) expand.hidden = !photo(); minus.disabled = scale <= 1.001; plus.disabled = scale >= bounds.limit - .001;
       plus.title = plus.disabled ? 'Ampliación máxima de esta fotografía' : 'Ampliar fotografía';
       const link = stage.querySelector('[data-project-photo]');
       link?.setAttribute('aria-label', scale > 1.001 ? 'Restablecer fotografía' : 'Ampliar fotografía');
@@ -218,6 +220,49 @@
     if (previous && next) {
       previous.hidden = next.hidden = links.length < 2;
       on(previous,'click',()=>step(-1)); on(next,'click',()=>step(1));
+    }
+    if (typeof HTMLDialogElement !== 'undefined') {
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.className = 'ej-project-full-button';
+      expand.textContent = 'Ver imagen completa';
+      controls.after(expand);
+      on(expand, 'click', () => {
+        const images = links.filter(link => link.dataset.projectSlide === 'image');
+        if (!photo() || !images.length) return;
+        let index = Math.max(0, images.findIndex(link => link.hasAttribute('aria-current')));
+        const viewer = document.createElement('dialog');
+        viewer.className = 'ej-project-full-view';
+        viewer.setAttribute('aria-label', 'Fotografía completa del proyecto');
+        viewer.innerHTML = '<header><p aria-live="polite"></p><button type="button" autofocus>Cerrar <span aria-hidden="true">×</span></button></header><img><footer><button type="button">← Anterior</button><a target="_blank" rel="noopener">Abrir archivo</a><button type="button">Siguiente →</button></footer>';
+        const [close, back, forward] = viewer.querySelectorAll('button');
+        const image = viewer.querySelector('img');
+        const file = viewer.querySelector('a');
+        back.hidden = forward.hidden = images.length < 2;
+        function render(offset = 0) {
+          index = (index + offset + images.length) % images.length;
+          const slide = images[index];
+          image.src = file.href = slide.href;
+          image.alt = slide.dataset.projectAlt;
+          viewer.querySelector('p').textContent = (index + 1) + ' / ' + images.length + ' · ' + slide.dataset.projectLabel;
+        }
+        close.onclick = () => viewer.close();
+        back.onclick = () => render(-1);
+        forward.onclick = () => render(1);
+        viewer.addEventListener('keydown', event => {
+          if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+          event.preventDefault();
+          render(event.key === 'ArrowLeft' ? -1 : 1);
+        });
+        viewer.addEventListener('close', () => {
+          viewer.remove();
+          show(images[index]);
+          expand.focus({preventScroll:true});
+        }, {once:true});
+        render();
+        document.body.append(viewer);
+        viewer.showModal();
+      });
     }
     on(minus,'click',()=>{measure();zoomTo(scale/1.25)});
     on(plus,'click',()=>{measure();zoomTo(scale*1.25)});
