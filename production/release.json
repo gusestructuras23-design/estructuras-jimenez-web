@@ -1,7 +1,7 @@
 {
-  "public_version": "10be3df1-3e07-4012-a8f6-4253d6ddffe4",
+  "public_version": "863c322c-ce91-40a1-80c6-1191f8343287",
   "changes": [
-    "Galería editorial con foto a la izquierda y panel lateral en escritorio; título arriba en móvil"
+    "Retirado el buscador de inicio y catálogo de proyectos"
   ],
-  "verification": "30 módulos verificados. Chromium en producción: navegación y pellizco simulado a 1366, 390 y 320 px; composición de ficha verificada a 1366 y 390 px."
+  "verification": "30 módulos verificados. Chromium en producción: siete proyectos accesibles y botón Mostrar más proyectos operativo en inicio."
 }
