@@ -1,8 +1,8 @@
 {
-  "public_version": "6e42a794-ca93-4df0-bd59-6c6b3503bcd6",
+  "public_version": "9a07b033-4c0b-4708-aeb7-49e13c00a68e",
   "changes": [
-    "Nueva composición: marca, contacto agrupado y botón Cómo llegar",
-    "Navegación secundaria en franja inferior; privacidad e IPService conservados"
+    "Proyecto Torrecillas de soporte con tanque publicado con tres fotos originales y versiones WebP",
+    "Portada del tanque instalado, galería de montaje y cotización con servicio preseleccionado"
   ],
-  "verification": "22 modules verified byte for byte. Live Chromium at 1366/768/390/320: valid navigation destinations, 44px targets, no horizontal overflow or legal/credit overlap with floating controls; game present."
+  "verification": "25 uploaded modules verified byte for byte. Live Chromium at 1366/390/320: five projects, three photos load in gallery, quote service preselection and no overflow. Dedicated project URL returns HTTP 200. No quotation submitted."
 }
