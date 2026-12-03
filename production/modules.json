@@ -86,5 +86,17 @@
   {
     "name": "native-akari.mjs",
     "type": "ESModule"
+  },
+  {
+    "name": "project-tanque-instalado.bin",
+    "type": "Data"
+  },
+  {
+    "name": "project-torrecillas-montaje.bin",
+    "type": "Data"
+  },
+  {
+    "name": "project-torrecillas-conjunto.bin",
+    "type": "Data"
   }
 ]

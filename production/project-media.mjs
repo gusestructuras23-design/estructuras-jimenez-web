@@ -1,3 +1,6 @@
+import torrecilla0 from './project-tanque-instalado.bin';
+import torrecilla1 from './project-torrecillas-montaje.bin';
+import torrecilla2 from './project-torrecillas-conjunto.bin';
 import buildingmontaje from './project-building-montaje.bin';
 import buildingcasetas from './project-building-casetas.bin';
 import buildingaerea from './project-building-aerea.bin';
@@ -15,6 +18,10 @@ import originalExterior from './project-original-exterior.bin';
 import originalTaller from './project-original-taller.bin';
 import originalEstructura from './project-original-estructura.bin';
 const files = new Map([
+  ['/proyectos/torrecillas-soporte-con-tanque/tanque-instalado-v1.webp', {bytes:torrecilla0,type:'image/webp'}],
+  ['/proyectos/torrecillas-soporte-con-tanque/torrecillas-montaje-v1.webp', {bytes:torrecilla1,type:'image/webp'}],
+  ['/proyectos/torrecillas-soporte-con-tanque/torrecillas-conjunto-v1.webp', {bytes:torrecilla2,type:'image/webp'}],
+
   ['/proyectos/estructuras-metalicas/estructuras-conjunto-v1.jpg', { bytes: buildingconjunto, type: 'image/jpeg' }],
   ['/proyectos/estructuras-metalicas/estructuras-aerea-v1.jpg', { bytes: buildingaerea, type: 'image/jpeg' }],
   ['/proyectos/estructuras-metalicas/estructuras-casetas-v1.jpg', { bytes: buildingcasetas, type: 'image/jpeg' }],

@@ -179,7 +179,7 @@ export default {
       .on('#quote-form textarea[name="details"]', { element(element) { element.setAttribute('maxlength', '2500'); } })
       .on('#quote-form select[name="service"]', { element(element) {
         element.setAttribute('required', '');
-        element.append('<option value="Carros pastureros">Carros pastureros</option><option value="Estructuras metálicas">Estructuras metálicas</option>', {html:true});
+        element.append('<option value="Torrecillas de soporte con tanque">Torrecillas de soporte con tanque</option><option value="Carros pastureros">Carros pastureros</option><option value="Estructuras metálicas">Estructuras metálicas</option>', {html:true});
       } })
       .on('#quote-form input[type="checkbox"]', { element(element) { element.setAttribute('name', 'consent'); element.setAttribute('required', ''); } })
       .on('#quote-form button[type="submit"]', { element(element) { element.setInnerContent('Enviar solicitud'); } })

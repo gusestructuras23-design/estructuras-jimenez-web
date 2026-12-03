@@ -2,6 +2,17 @@ const arrow = `<svg class="ej-project-arrow" viewBox="0 0 24 24" width="16" heig
 // Add new work here: the home preview, catalogue and detail pages share this data.
 const base = '/proyectos/jaulas-porcicolas/';
 export const projects = [{
+  slug: 'torrecillas-soporte-con-tanque', title: 'Torrecillas de soporte con tanque', category: 'Soportes y tanques',
+  summary: 'Fabricación de estructuras y suministro del tanque.',
+  description: 'Fabricamos torrecillas metálicas de soporte y suministramos el tanque. Las fotografías muestran las estructuras durante el montaje y el conjunto con el tanque instalado.',
+  quoteBrief: 'Cuéntanos las medidas del tanque, la altura que necesitas y el lugar de instalación para revisar tu proyecto.',
+  service: 'Torrecillas de soporte con tanque',
+  photos: [
+    {src:'/proyectos/torrecillas-soporte-con-tanque/tanque-instalado-v1.webp',width:960,height:1280,label:'Tanque instalado',alt:'Tanque horizontal elevado sobre torrecillas metálicas azules, con escalera y plataforma de acceso.'},
+    {src:'/proyectos/torrecillas-soporte-con-tanque/torrecillas-montaje-v1.webp',width:768,height:1280,label:'Montaje de las torrecillas',alt:'Torrecillas metálicas grises con refuerzos diagonales y apoyos curvos para recibir el tanque.'},
+    {src:'/proyectos/torrecillas-soporte-con-tanque/torrecillas-conjunto-v1.webp',width:1600,height:1200,label:'Conjunto de soportes',alt:'Conjunto de torrecillas metálicas instalado sobre bases de concreto antes de colocar el tanque.'}
+  ]
+}, {
   slug: 'jaulas-porcicolas', title: 'Jaulas porcícolas', category: 'Transporte porcino',
   summary: 'Transporte de porcinos en remolque.',
   description: 'Fabricamos jaulas metálicas para el transporte de porcinos en remolque, con cerramientos de barras horizontales.',
